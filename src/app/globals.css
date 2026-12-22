@@ -1,0 +1,811 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@font-face {
+  font-family: "NeueMontreal";
+  src: url("/sites/shopify-winter2026/fonts/NeueMontreal-Bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  font-feature-settings: "liga" 1, "kern" 1;
+}
+
+@font-face {
+  font-family: "HWCigars";
+  src: url("/sites/shopify-winter2026/fonts/HWCigars-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  font-feature-settings: "liga" 1, "dlig" 1, "kern" 1, "smcp" 1, "c2sc" 1, "case" 1;
+}
+
+@font-face {
+  font-family: "ImperialScript";
+  src: url("/sites/shopify-winter2026/fonts/ImperialScript-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@theme inline {
+  /* Paper & ink palette */
+  --color-paper: #f7f7ee;
+  --color-paper-warm: #f4f0e4;
+  --color-paper-mist: #f2f2e6;
+  --color-paper-sketch: #efeadd;
+  --color-paper-secondary: #ecece1;
+  --color-paper-soft: #d4d4c7;
+  --color-paper-dim: #d9d9cc;
+  --color-olive: #292919;
+  --color-olive-rule: #5c5c4e;
+  --color-moss: #6d6d5f;
+  --color-sage: #909083;
+  --color-stone: #dcdcd0;
+  --color-pale-rule: #e2e2d9;
+  --color-sand-rule: #d6d0be;
+  --color-mist: #b8b8a9;
+  --color-fog: #d1d1c3;
+  --color-ink-soft: #c9c9b9;
+  --color-ink-dark: #171716;
+
+  /* Night surfaces & scrims */
+  --color-night: #10120e;
+  --color-night-deep: #0b0d0a;
+  --color-night-panel: #141510;
+  --color-night-veil: #141210;
+  --color-night-charcoal: #12130f;
+  --color-night-olive: #12140e;
+  --color-night-ember: #181713;
+  --color-night-moss: #1a1f1b;
+  --color-fresco: #110e0c;
+  --color-shadow: #0a0a08;
+
+  /* Editorial accents */
+  --color-magenta: #c9006c;
+  --color-pink: #ff4da6;
+  --color-gold: #f5d78e;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "NeueMontreal", var(--font-inter), Helvetica, Arial, sans-serif;
+  --font-editorial: "HWCigars", Georgia, "Times New Roman", serif;
+  --font-script: "ImperialScript", Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+:root {
+  --background: #f7f7ee;
+  --foreground: #292919;
+  --card: #f7f7ee;
+  --card-foreground: #292919;
+  --popover: #f7f7ee;
+  --popover-foreground: #292919;
+  --primary: #292919;
+  --primary-foreground: #f7f7ee;
+  --secondary: #ecece1;
+  --secondary-foreground: #292919;
+  --muted: #ecece1;
+  --muted-foreground: #5c5c4e;
+  --accent: #dcdcd0;
+  --accent-foreground: #292919;
+  --destructive: #c9006c;
+  --border: #e2e2d9;
+  --input: #dcdcd0;
+  --ring: #5c5c4e;
+  --radius: 0.25rem;
+
+  /* Layout tokens */
+  --header-height: 60px;
+  --header-height-lg: 50px;
+  --rail-width: 336px;
+  --content-inset-left: max(256px, 20%);
+
+  /* Motion timing tokens */
+  --duration-fast: 180ms;
+  --duration-menu: 200ms;
+  --duration-base: 300ms;
+  --duration-slow: 500ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Stacking order tokens: art < scrim < grid < content < hotspot < TOC < nav < modal */
+  --z-base: 0;
+  --z-art: 1;
+  --z-scrim: 10;
+  --z-grid: 12;
+  --z-content: 20;
+  --z-hotspot: 30;
+  --z-toc: 40;
+  --z-nav: 50;
+  --z-modal: 70;
+}
+
+@layer base {
+  html {
+    width: 100%;
+    max-width: 100%;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: clip;
+  }
+
+  img,
+  picture,
+  video,
+  canvas {
+    max-width: 100%;
+  }
+
+  * {
+    border-color: var(--border);
+  }
+}
+
+@supports not (overflow: clip) {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Editorial typography classes matching Shopify Editions Winter '26 */
+.edition-display {
+  font-family: "NeueMontreal", var(--font-inter), Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 0.9;
+}
+
+.edition-serif {
+  font-family: "HWCigars", Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+  font-feature-settings: "liga" 1, "dlig" 1, "kern" 1;
+}
+
+.edition-serif-caps {
+  font-family: "HWCigars", Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-feature-settings: "liga" 1, "dlig" 1, "kern" 1, "smcp" 1, "c2sc" 1;
+}
+
+.edition-script {
+  font-family: "ImperialScript", Georgia, serif;
+  font-weight: 400;
+  line-height: 0.85;
+}
+
+.edition-label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* True floated calligraphic drop-cap: text wraps around the glyph instead of
+   sitting underneath its ascender/descender box. */
+.edition-dropcap {
+  float: left;
+  position: relative;
+  z-index: 1;
+  margin-right: 0.08em;
+  margin-top: 0.04em;
+  font-family: "ImperialScript", Georgia, serif;
+  font-weight: 400;
+  font-size: 1.6em;
+  line-height: 0.78;
+  color: inherit;
+}
+
+.edition-card-radius {
+  border-radius: 4px;
+}
+
+/* Delicate grain overlay to enrich dark frescoes and paper surfaces */
+.edition-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.38'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* Dotted table-of-contents leader */
+.toc-leader {
+  background-image: radial-gradient(circle, currentColor 0.8px, transparent 1px);
+  background-position: bottom 3px left;
+  background-repeat: repeat-x;
+  background-size: 5px 2px;
+}
+
+/* Subtle architectural paper edge shadow */
+.paper-deckle-shadow {
+  filter: drop-shadow(0 -12px 24px rgba(10, 10, 8, 0.22));
+}
+
+/* Marquee for Sidekick Skills */
+@keyframes edition-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-edition-marquee {
+  animation: edition-marquee 42s linear infinite;
+}
+
+.marquee-wrap:hover .animate-edition-marquee {
+  animation-play-state: paused;
+}
+
+@keyframes key-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(6deg);
+  }
+}
+
+.animate-key-float {
+  animation: key-float 5.5s ease-in-out infinite;
+}
+
+/* Wide editorial rows: varied 12-col placement at >=940px */
+.edition-wide-text,
+.edition-wide-media {
+  min-width: 0;
+}
+
+@media (min-width: 940px) {
+  .edition-wide-text {
+    grid-column: var(--wide-text-grid, 1 / span 5);
+  }
+
+  .edition-wide-media {
+    grid-column: var(--wide-media-grid, 6 / span 7);
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Scroll-linked editorial motion layers
+   --motion-progress (0..1), --hero-progress (0..1) and --toc-wave (-1..1)
+   are written by the rAF scroll hook. Every derived transform, opacity and
+   filter is clamped in CSS so stale/invalid values can never push content
+   out of its crop or stack one layer over another.
+   ────────────────────────────────────────────────────────────────────────── */
+@property --motion-progress {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.5;
+}
+
+@property --hero-progress {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --toc-wave {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+[data-scroll-motion] {
+  --motion-progress: 0.5;
+  --p: clamp(0, var(--motion-progress), 1);
+  --pc: calc(var(--p) - 0.5);
+}
+
+/* Opener artwork: slow vertical drift with alternating zoom direction */
+.scroll-motion-artwork {
+  transform: translate3d(
+      0,
+      clamp(-18px, calc(var(--pc) * -34px), 18px),
+      0
+    )
+    scale(clamp(1.06, calc(1.06 + var(--p) * 0.06), 1.12));
+  transform-origin: center;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+.scroll-motion-artwork-alt {
+  transform: translate3d(
+      clamp(-14px, calc(var(--pc) * -26px), 14px),
+      clamp(-22px, calc(var(--pc) * -44px), 22px),
+      0
+    )
+    scale(clamp(1.08, calc(1.14 - var(--p) * 0.06), 1.14));
+  transform-origin: center;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+/* Construction-line geometry drifts opposite the painting */
+.scroll-motion-grid {
+  transform: translate3d(
+      0,
+      clamp(-26px, calc(var(--pc) * 52px), 26px),
+      0
+    )
+    scale(clamp(1.06, calc(1.07 + var(--p) * 0.06), 1.13));
+  transform-origin: center;
+  will-change: transform;
+}
+
+.scroll-motion-grid-alt {
+  transform: translate3d(
+      clamp(-10px, calc(var(--pc) * -18px), 10px),
+      clamp(-26px, calc(var(--pc) * -52px), 26px),
+      0
+    )
+    scale(clamp(1.07, calc(1.13 - var(--p) * 0.06), 1.13));
+  transform-origin: center;
+  will-change: transform;
+}
+
+/* Editorial cutouts: small diagonal drift that never leaves the flex cell */
+.scroll-motion-cutout {
+  transform: translate3d(
+      clamp(-7px, calc(var(--pc) * -14px), 7px),
+      clamp(-10px, calc(var(--pc) * -20px), 10px),
+      0
+    )
+    scale(clamp(1, calc(1.012 + var(--p) * 0.02), 1.032));
+  transform-origin: center;
+  backface-visibility: hidden;
+}
+
+.scroll-motion-cutout-alt {
+  transform: translate3d(
+      clamp(-7px, calc(var(--pc) * 14px), 7px),
+      clamp(-14px, calc(var(--pc) * 28px), 14px),
+      0
+    )
+    scale(clamp(1, calc(1.032 - var(--p) * 0.02), 1.032));
+  transform-origin: center;
+  backface-visibility: hidden;
+}
+
+/* Cards rise and settle from below with a bounded opacity ramp */
+.scroll-motion-card {
+  opacity: clamp(0.74, calc(0.34 + var(--p) * 1.32), 1);
+  transform: translate3d(
+      clamp(-6px, calc(var(--pc) * -10px), 6px),
+      clamp(-28px, calc(var(--pc) * 42px), 28px),
+      0
+    )
+    scale(clamp(0.98, calc(0.982 + var(--p) * 0.03), 1.015));
+  transform-origin: center top;
+  will-change: transform, opacity;
+}
+
+.scroll-motion-card-alt {
+  transform: translate3d(
+      clamp(-6px, calc(var(--pc) * 10px), 6px),
+      clamp(-32px, calc(var(--pc) * 52px), 32px),
+      0
+    )
+    scale(clamp(0.98, calc(0.982 + var(--p) * 0.03), 1.015));
+}
+
+.scroll-motion-card-wide {
+  transform-origin: center center;
+}
+
+/* Opener copy stack: container, rule, headline and summary at separate speeds */
+.scroll-motion-reveal {
+  opacity: clamp(0.62, calc(var(--p) * 2.1 - 0.05), 1);
+  transform: translate3d(
+      0,
+      clamp(-32px, calc(var(--pc) * 64px), 32px),
+      0
+    );
+  transform-origin: left center;
+  will-change: transform, opacity;
+}
+
+.scroll-motion-reveal-soft {
+  opacity: clamp(0.66, calc(0.2 + var(--p) * 1.7), 1);
+  transform: translate3d(
+      0,
+      clamp(-24px, calc(var(--pc) * 46px), 24px),
+      0
+    );
+  will-change: transform, opacity;
+}
+
+.scroll-motion-headline {
+  transform: translate3d(
+      clamp(-5px, calc(var(--pc) * 8px), 5px),
+      clamp(-56px, calc(var(--pc) * 112px), 56px),
+      0
+    )
+    scale(clamp(0.93, calc(0.93 + var(--p) * 0.14), 1.02));
+  transform-origin: left bottom;
+  will-change: transform;
+}
+
+.scroll-motion-copy {
+  transform: translate3d(
+      clamp(-7px, calc(var(--pc) * 14px), 7px),
+      clamp(-42px, calc(var(--pc) * 84px), 42px),
+      0
+    );
+  will-change: transform;
+}
+
+.scroll-motion-rule {
+  transform: translate3d(
+      0,
+      clamp(-9px, calc(var(--pc) * 18px), 9px),
+      0
+    )
+    scaleX(clamp(0.15, calc(var(--p) * 2.4 - 0.05), 1));
+  transform-origin: left center;
+}
+
+/* More-updates list items fan out slightly as the grid passes through */
+.scroll-motion-list-item {
+  transform: translate3d(
+      clamp(-8px, calc(var(--pc) * -16px), 8px),
+      clamp(-13px, calc(var(--pc) * 26px), 13px),
+      0
+    );
+  will-change: transform;
+}
+
+.scroll-motion-list-item:nth-child(even) {
+  transform: translate3d(
+      clamp(-8px, calc(var(--pc) * 16px), 8px),
+      clamp(-19px, calc(var(--pc) * 38px), 19px),
+      0
+    );
+}
+
+/* Embedded interactive workbench eases into place without moving its internals */
+.scroll-motion-workbench {
+  transform: translate3d(
+      0,
+      clamp(-15px, calc(var(--pc) * 30px), 15px),
+      0
+    )
+    scale(clamp(0.984, calc(0.984 + var(--p) * 0.028), 1.012));
+  transform-origin: center top;
+  will-change: transform;
+}
+
+/* ── Chapter opener stage: clean plate + subject cutouts at varied depths ──
+   All media share the same full-canvas aspect ratio and object-fit mapping,
+   so base and baked-alpha WebP cutouts stay pixel-aligned at rest. */
+.chapter-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  /* Parent-level clamped grade keeps every layer visually identical. */
+  filter: saturate(clamp(0.96, calc(0.96 + var(--p, 0.5) * 0.04), 1));
+}
+
+.chapter-stage-base,
+.chapter-stage-layer,
+.chapter-stage-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: var(--stage-aspect, 1800 / 1113);
+  object-fit: cover;
+  object-position: center;
+  transform-origin: center;
+  backface-visibility: hidden;
+}
+
+.chapter-stage-base {
+  transform: none;
+}
+
+.chapter-stage-layer {
+  pointer-events: none;
+  filter: none;
+  will-change: transform;
+  /* Relative depth: layer travels against the plate as the chapter scrolls. */
+  transform: translate3d(
+      clamp(-16px, calc(var(--pc, 0) * var(--layer-dx, 0px) * -1), 16px),
+      clamp(-34px, calc(var(--pc, 0) * var(--layer-dy, 0px) * -1), 34px),
+      0
+    )
+    scale(clamp(1, calc(1 - var(--pc, 0) * 0.02), 1.02));
+}
+
+/* ── Hero: dedicated fast --hero-progress (0 at top, 1 by ~62% viewport) ── */
+.hero-motion-root {
+  --hero-progress: 0;
+  --hp: clamp(0, var(--hero-progress), 1);
+  --hpc: calc(var(--hp) - 0.5);
+}
+
+.hero-pointer-layer {
+  transform: translate3d(0, 0, 0) scale(1.03);
+  transform-origin: center;
+  filter: saturate(clamp(0.97, calc(0.97 + var(--hp) * 0.03), 1));
+  will-change: transform;
+}
+
+.hero-art-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-position: center;
+  /* Cover on every breakpoint keeps base and cutouts on one shared ratio. */
+  background-size: cover;
+  transform-origin: center;
+  backface-visibility: hidden;
+  filter: none;
+  will-change: transform;
+}
+
+.hero-art-base {
+  background-image: url("/sites/shopify-winter2026/chapters/hero-desktop.jpg");
+}
+
+.hero-art-clouds {
+  background-image: url("/sites/shopify-winter2026/chapters/hero-layer-clouds.webp");
+}
+
+.hero-art-hand-left {
+  background-image: url("/sites/shopify-winter2026/chapters/hero-layer-hand-left.webp");
+}
+
+.hero-art-hand-right {
+  background-image: url("/sites/shopify-winter2026/chapters/hero-layer-hand-right.webp");
+}
+
+.hero-art-bird {
+  background-image: url("/sites/shopify-winter2026/chapters/hero-layer-bird.webp");
+}
+
+.hero-art-skateboard {
+  background-image: url("/sites/shopify-winter2026/chapters/hero-layer-skateboard.webp");
+}
+
+/* Every layer rests at the exact same transform (0 travel, scale 1.045) so
+   the composited painting never doubles edges at scroll progress 0. */
+.hero-art-base {
+  transform: translate3d(
+      0,
+      clamp(0px, calc(var(--hp) * 28px), 28px),
+      0
+    )
+    scale(clamp(1.045, calc(1.045 + var(--hp) * 0.03), 1.075));
+}
+
+.hero-art-clouds {
+  transform: translate3d(
+      clamp(-56px, calc(var(--hp) * -56px), 0px),
+      clamp(0px, calc(var(--hp) * 44px), 44px),
+      0
+    )
+    scale(clamp(1.045, calc(1.045 + var(--hp) * 0.045), 1.09));
+}
+
+.hero-art-hand-left {
+  transform: translate3d(
+      clamp(-16px, calc(var(--hp) * -16px), 0px),
+      clamp(0px, calc(var(--hp) * 38px), 38px),
+      0
+    )
+    scale(clamp(1.045, calc(1.045 + var(--hp) * 0.035), 1.08));
+}
+
+.hero-art-hand-right {
+  transform: translate3d(
+      clamp(0px, calc(var(--hp) * 18px), 18px),
+      clamp(0px, calc(var(--hp) * 38px), 38px),
+      0
+    )
+    scale(clamp(1.045, calc(1.045 + var(--hp) * 0.035), 1.08));
+}
+
+.hero-art-bird {
+  transform: translate3d(
+      clamp(-64px, calc(var(--hp) * -64px), 0px),
+      clamp(0px, calc(var(--hp) * 50px), 50px),
+      0
+    )
+    scale(clamp(1.045, calc(1.045 + var(--hp) * 0.045), 1.09));
+}
+
+.hero-art-skateboard {
+  transform: translate3d(
+      clamp(-20px, calc(var(--hp) * -20px), 0px),
+      clamp(0px, calc(var(--hp) * 40px), 40px),
+      0
+    )
+    scale(clamp(1.045, calc(1.045 + var(--hp) * 0.035), 1.08));
+}
+
+.hero-motion-vignette {
+  opacity: clamp(0.55, calc(1 - var(--hp) * 0.35), 1);
+  transform: translate3d(0, clamp(0px, calc(var(--hp) * 16px), 16px), 0)
+    scale(clamp(1.03, calc(1.03 + var(--hp) * 0.06), 1.09));
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+.hero-motion-grid {
+  transform: translate3d(0, clamp(-40px, calc(var(--hp) * -40px), 0px), 0)
+    scale(clamp(1.04, calc(1.04 + var(--hp) * 0.05), 1.09));
+  transform-origin: center;
+  will-change: transform;
+}
+
+.hero-motion-grain {
+  transform: translate3d(
+      clamp(0px, calc(var(--hp) * 24px), 24px),
+      clamp(-24px, calc(var(--hp) * -24px), 0px),
+      0
+    )
+    scale(1.08);
+  will-change: transform;
+}
+
+.hero-motion-content {
+  opacity: clamp(0.12, calc(1.15 - var(--hp) * 1.05), 1);
+  transform: translate3d(0, clamp(-110px, calc(var(--hp) * -110px), 0px), 0)
+    scale(clamp(0.94, calc(1.02 - var(--hp) * 0.08), 1.02));
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+.hero-motion-frame {
+  transform: translate3d(0, clamp(0px, calc(var(--hp) * 52px), 52px), 0)
+    scale(clamp(0.97, calc(1.02 - var(--hp) * 0.05), 1.02));
+  transform-origin: center;
+  will-change: transform;
+}
+
+.hero-motion-toc-row {
+  transform: translate3d(
+      clamp(
+        -12px,
+        calc(var(--hp) * var(--hero-row, 0) * -0.8px),
+        0px
+      ),
+      0,
+      0
+    );
+  will-change: transform;
+}
+
+/* ── Fixed TOC rail: continuous wave driven by chapter scroll ── */
+[data-toc-motion] {
+  --toc-wave: 0;
+  --wave: clamp(-1, var(--toc-wave), 1);
+}
+
+.toc-motion-panel {
+  transform: translate3d(
+      0,
+      clamp(-8px, calc(var(--wave) * -10px), 8px),
+      0
+    )
+    scale(clamp(0.995, calc(1 + var(--wave) * 0.008), 1.005));
+  transform-origin: center;
+  will-change: transform;
+}
+
+.toc-motion-heading {
+  transform: translate3d(
+      clamp(-5px, calc(var(--wave) * -7px), 5px),
+      clamp(-4px, calc(var(--wave) * -6px), 4px),
+      0
+    );
+  will-change: transform;
+}
+
+.toc-motion-list {
+  transform: translate3d(
+      clamp(-5px, calc(var(--wave) * 7px), 5px),
+      clamp(-5px, calc(var(--wave) * 8px), 5px),
+      0
+    );
+  will-change: transform;
+}
+
+.toc-motion-footer {
+  transform: translate3d(
+      0,
+      clamp(-5px, calc(var(--wave) * -7px), 5px),
+      0
+    );
+  will-change: transform;
+}
+
+@media (max-width: 767px) {
+  .hero-art-base {
+    background-image: url("/sites/shopify-winter2026/chapters/hero-mobile.jpg");
+  }
+
+  .hero-art-hand-right,
+  .hero-art-bird {
+    display: none;
+  }
+
+  .hero-art-clouds {
+    background-image: url("/sites/shopify-winter2026/chapters/hero-m-clouds.webp");
+  }
+
+  .hero-art-hand-left {
+    background-image: url("/sites/shopify-winter2026/chapters/hero-m-hand-left.webp");
+  }
+
+  .hero-art-skateboard {
+    background-image: url("/sites/shopify-winter2026/chapters/hero-m-skateboard.webp");
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-edition-marquee,
+  .animate-key-float {
+    animation: none !important;
+  }
+
+  [data-scroll-motion],
+  [data-hero-motion] *,
+  [data-toc-motion] *,
+  [class*="scroll-motion-"],
+  [class*="hero-motion-"],
+  [class*="hero-art-"],
+  .hero-pointer-layer,
+  .chapter-stage,
+  .chapter-stage-base,
+  .chapter-stage-layer,
+  .toc-motion-panel,
+  .toc-motion-heading,
+  .toc-motion-list,
+  .toc-motion-footer {
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+
+  .scroll-motion-reveal,
+  .scroll-motion-reveal-soft,
+  .scroll-motion-card,
+  .scroll-motion-card-alt,
+  .hero-motion-vignette,
+  .hero-motion-content {
+    opacity: 1 !important;
+  }
+}
